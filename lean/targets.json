@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e3fd9cee05c4b01b11ffb3fb670dc64419226a20e02a5fa0e5f8a152926271b7",
-      "source": {
-        "revision": "605705e76c33eebb41faa89e28c221cae6d3a642",
-        "path": "README.md",
-        "sha256": "603d6e1dafcbdcc2f42af93ebe414cc73d79cf6036381e5b18a02358ba45ec0d",
-        "authors": [
-          "Arnold Scholz"
-        ],
-        "locator": "Scholz, Problem 253, pp. 41–42. The exact inequality is in Brauer, p. 736, equation (3), and Tall, p. 2, Conjecture 5.",
-        "prior_credit": "Arnold Scholz introduced the problem in 1937. The argument of the length function on the right differs between his printed formula and the modern conjecture. Alfred Brauer recorded the modern bound in 1939 and proved a bound using the shortest star chain for the exponent. Amadou Tall restated the modern conjecture for all positive integers in 2022."
-      },
       "reading": {
         "en": {
           "statement": "Show that for every positive integer $n$, the shortest addition chain for $2^n-1$ has length at most $n-1$ more than the shortest addition chain for $n$. In symbols,\n\n$$\n\\ell(2^n-1) \\le n-1+\\ell(n).\n$$",
@@ -35,7 +23,43 @@
           "title": "舒尔茨–布劳尔猜想",
           "value": "形式化明确了加法步数的计数方式，并覆盖包括一在内的每个正整数指数。证明或反例都能判定梅森数最短加法链的这一统一上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 时两个长度均为 ℓ(1)=0，得到 0≤0。n=2 时 ℓ(3)=2、ℓ(2)=1，仍取等。n=0 在正整数域之外。r=0 对应单项链 [1]。",
+        "correspondence": {
+          "conclusion": "原命题是 ℓ(2^n−1)≤(n−1)+ℓ(n) 对每个正指数成立。正向解答证明 wishpool_target_prop。反向解答须证明其否定，例如给出 n>0 并证 ℓ(2^n−1)>(n−1)+ℓ(n)。",
+          "correspondence": "英文和中文题面都把 n 约束为正整数，并把链长定义为步骤数。KaTeX 0.19.1 按实际行内或陈列模式严格渲染每种语言的 15 处数学，题面 5 处、假设 10 处。两种语言按字段产生的 MathML 多重集一致。",
+          "definitions": "自然数列表从 1 开始且严格递增。任一非首项的两个链内加数均正，故都比该项小并严格在前。集合由末项为 t 且有 r+1 项的合法链给出，取自然数下确界即最少加法步数。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/AdditionChain.lean#L37-L56",
+          "hypotheses": "唯一指数条件是 0<n。正整数 t 是定义加法链和最短长度所用的范围。题面允许同一前项加自身，两个独立存在量词容许取同一个见证。",
+          "reviewer": "site-review-5anpWjgwpEUoTU8N9PqEkiP_j77-0vlDwv1LwnnZe2g",
+          "scope": "Brauer 式（6）给出 ℓ(2^n−1)≤ℓ*(2^n−1)≤n−1+ℓ*(n)，以星形链长度作上界，因此在 ℓ*(n)=ℓ(n) 时推出目标在该指数的实例。Tall 定理 13–15 处理特定整数族及其倍数，并给出满足 ℓ(2n)=ℓ(n) 的无穷多个实例。Scholz 的二进制区间界与渐近改进由 Brauer 第 738–739 页另行处理。 https://doi.org/10.1090/S0002-9904-1939-07068-7 https://arxiv.org/pdf/2210.13812v1#page=4",
+          "source_statement": "清单 1105-028 采用 Tall 第 1 版第 2 页猜想 5 的全称式，最短长度的定义见该文第 1 页定义 1–2。Brauer 1939 年第 736 页式（3）经 n=m+1 给出现代公式。Scholz 1937 年第 42 页印本式（3）右端为 m+ℓ(m)。 https://arxiv.org/pdf/2210.13812v1#page=2 https://doi.org/10.1090/S0002-9904-1939-07068-7 https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN37721857X_0047:00000310/full/1050,/0/default.jpg"
+        },
+        "dependencies": "Target.lean 只直接导入 Mathlib，局部定义链谓词与长度。固定上游定义用于静态逐项对照，完整上游猜想声明以 sorry 结束。本站证明或否证需按题仓对固定目标的必需 CI 与回执验收。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/ScholzConjecture.lean#L44-L46",
+        "domains": "n、t、r、各项及加数都使用自然数。n>0 保证 2^n≥2，两个目标值为正，自然数减法与纸面的整数减法在所用范围内一致。链项可相加但须严格递增。",
+        "evidence": {
+          "audit_sha256": "5a916d112cf37d825a353cdec3775c85a01a0dc3a7969f94bec8b2bf2458c599",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc7c92aef9dda1575f3eabb90b0917455d87dc8176cf73f49e1b6cbcb0e88af1"
+        },
+        "nonvacuity": "任给 t≥1，列表 [1,2,…,t] 是长度 t−1 的普通加法链，步骤数集合非空且被 0 下界。各 n>0 都因此对应两个实际的最短链长度。",
+        "preparer": "site-publication-605705e76c33eebb41faa89e28c221cae6d3a642",
+        "reviewer": "site-review-5anpWjgwpEUoTU8N9PqEkiP_j77-0vlDwv1LwnnZe2g",
+        "source_sha256": "603d6e1dafcbdcc2f42af93ebe414cc73d79cf6036381e5b18a02358ba45ec0d",
+        "target_digest": "e3fd9cee05c4b01b11ffb3fb670dc64419226a20e02a5fa0e5f8a152926271b7"
+      },
+      "source": {
+        "authors": [
+          "Arnold Scholz"
+        ],
+        "locator": "Scholz, Problem 253, pp. 41–42. The exact inequality is in Brauer, p. 736, equation (3), and Tall, p. 2, Conjecture 5.",
+        "path": "README.md",
+        "prior_credit": "Arnold Scholz introduced the problem in 1937. The argument of the length function on the right differs between his printed formula and the modern conjecture. Alfred Brauer recorded the modern bound in 1939 and proved a bound using the shortest star chain for the exponent. Amadou Tall restated the modern conjecture for all positive integers in 2022.",
+        "revision": "605705e76c33eebb41faa89e28c221cae6d3a642",
+        "sha256": "603d6e1dafcbdcc2f42af93ebe414cc73d79cf6036381e5b18a02358ba45ec0d"
+      },
+      "state": "ready",
+      "target_digest": "e3fd9cee05c4b01b11ffb3fb670dc64419226a20e02a5fa0e5f8a152926271b7"
     }
   }
 }

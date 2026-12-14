@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 满足前提且两边为零。n=0 的前提为假，与纸面正整数声明一致。",
+      "clause": "positive-exponent",
+      "conclusion": "给每个符合前提的 n 要求同一个非严格上界关系，n 的取值范围覆盖整个猜想。",
+      "definitions": "正整数嵌入自然数。链长函数在该前提下只于 n 和 2^n−1 两个正整数上使用。",
+      "dependencies": "自然数的严格序与幂保证 n>0 时 2^n≥2，式中的两处减一皆有对应的自然数差。",
+      "hypotheses": "0<n 是唯一指数前提。Tall 第 2 页猜想 5 首句与英中文本都明确给出正整数范围。",
+      "nonvacuity": "n=1 和 n=2 均实际进入全称命题。每个正 n 对应有普通加法链的两个目标值。",
+      "quantifiers": "最外层对每个自然数 n 作全称量化，通过前提 0<n 选出所有且仅有正整数。每个 n 有自己的左右两个目标值。",
+      "scope_and_credit": "Tall 第 2 页猜想 5 的句首明确写出正整数。Brauer 第 736 页式（3）以 m+1 表示指数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空列表的 head? 是 none，不能通过。单项 [1] 满足首项和严格序并允许 t=1。",
+      "clause": "ordered-positive-terms",
+      "conclusion": "每条被计入的链是从 1 到 t 的严格递增有限序列，可与两种语言所述序列逐项对应。",
+      "definitions": "List ℕ 给出有限自然数列表。首项和严格序共同推出每项至少为 1，重复值和空列表均被排除。",
+      "dependencies": "依赖 Mathlib 下 List.head? 和 List.Pairwise 的列表语义。长度定义另施加 getLast? = some t。",
+      "hypotheses": "纸面给出 t 为正整数和严格递增序列。Lean 从首项为 1 和顺序条件推出同样的正值限制。",
+      "nonvacuity": "对每个 t≥1，列表 [1,2,…,t] 满足首项、严格序及端点，每个后继项也可由前项与 1 得出。",
+      "quantifiers": "链的首项固定为 1，Pairwise 对列表中每一对位置依次出现的项要求前值小于后值，末项由长度集合中的条件指定为 t。",
+      "scope_and_credit": "严格递增见 Brauer 第 736 页及 Tall 第 1 页定义 1。Scholz 的顺序定义可删去大于终值的项并将余项去重排序，因为每项的两个正加数值都更小。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首次加法用 1+1=2，因此同值见证必须允许。单项链没有非首值，逐项求和条件成立。",
+      "clause": "earlier-summands",
+      "conclusion": "成员条件加上正性和严格序恰好实现两个较早项之和。任意具有这种逐步相加历史的纸面链也给出 Lean 中的成员见证。",
+      "definitions": "所有项由首项和严格序保证为正，故 x=y+z 强制 y<x 且 z<x。列表中两加数只能出现在 x 之前。",
+      "dependencies": "推导依赖自然数加法、链内各项为正以及 List.Pairwise 的严格顺序。局部定义本身已经包含这些条件。",
+      "hypotheses": "x≠1 精确选择下标 1 到 r 的项，因为首值是 1 且严格递增。中英文均允许同一个前项出现两次。",
+      "nonvacuity": "[1,2,3] 的见证分别是 1+1 和 1+2。列表 [1,3] 无法为 3 给出有效见证，展示该定义具有实质约束。",
+      "quantifiers": "对同一条链的每个非首值 x，分别存在链内的两个值 y、z，使 x=y+z。见证依 x 而定，允许 y=z。",
+      "scope_and_credit": "Scholz 第 41 页使用 0≤σ,τ<ρ，允许相同下标。Brauer 第 737–738 页的星形链额外指定一个加数必须为紧邻前项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 t=1 时取 r=0、c=[1]。对 t=2，单项链的末项条件失败，[1,2] 则给出 r=1。",
+      "clause": "least-step-count",
+      "conclusion": "取得最小步数定义 ℓ(t)。这一最小化保留普通链的全部选择，因而两边的 ℓ 使用同一规则。",
+      "definitions": "初始元素 1 无需加法，其后每项花一步，所以列表项数减一等于步数。自然数非空集合的 sInf 是其中最小元。",
+      "dependencies": "Mathlib 中自然数的 sInf 和良序用于识别最小步数，List.getLast? 把候选链锁定在正确终点。",
+      "hypotheses": "候选列表须同时满足普通链谓词、最后一项等于 t 和长度等式。正 t 保证集合具有候选。",
+      "nonvacuity": "任取 t≥1，从 1 起每次加 1，构造一条步数为 t−1 的链。因此求下确界的集合非空。",
+      "quantifiers": "对每个目标值 t，步数集合收集所有 r∈ℕ，使存在一条末项等于 t 的合法列表，其元素数恰为 r+1。",
+      "scope_and_credit": "Tall 第 1 页定义 2 和 Brauer 第 736 页最短长度均按步数计量。固定上游 additionChainLength 使用同一集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空列表首项条件失败，单项 [1] 合法。这区分了零步链和零元素列表。",
+      "clause": "one-term-chain",
+      "conclusion": "集合含 0 且自然数步数都至少为零，故 ℓ(1)=0。正指数的最小情形归约为 0≤0。",
+      "definitions": "列表首尾都是 1，单元素列表满足 Pairwise，非首项的求和条件自动成立，长度等式为 1=0+1。",
+      "dependencies": "首尾 Option、列表长度和自然数非负性足以核对该边界。无需引入星形链或外部定理作为前提。",
+      "hypotheses": "正整数定义容许 t=1，且 r 是自然数，中文的只含 1 与英文的 one-term 指同一个零步边界。",
+      "nonvacuity": "具体见证 [1] 使 t=1 的集合有成员，等式来自真实最小值而非空集合的约定。",
+      "quantifiers": "在 t=1 的长度集合里，可取存在量词见证 c=[1]、自然数 r=0。n=1 时主命题的两个目标都代入 t=1。",
+      "scope_and_credit": "这是 Tall 第 1 页定义 1–2 的直接边界实例，也解释了当前中英题面显式列出的 ℓ(1)=0。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 和 n=2 都取等。按所有前项对枚举小链得到 ℓ(31)=7、ℓ(4)=2、ℓ(5)=3。现代 n=5 给出 7≤7，而 Scholz 印本 m=4 的右端为 6。",
+      "clause": "universal-bound",
+      "conclusion": "保留 ≤ 及左右方向。Tall 右端 ℓ(n)+n−1 在 n≥1 时等于 (n−1)+ℓ(n)。否证需要由一个正指数的严格超界推出整个命题的否定。",
+      "definitions": "左端目标是 2 的 n 次幂减 1，右端是 n 的最短链长与 n−1 的和。n≥1 使自然数减法与公式一致。",
+      "dependencies": "只需 Mathlib 的列表、自然数及自然数下确界来陈述。固定 Formal Conjectures 的全称声明使用占位证明，本站求解需以题仓的内核检查回执确认。",
+      "hypotheses": "唯一前件是 0<n。固定目标没有二进制位数、翻倍长度关系或星形链存在性的附加前件。",
+      "nonvacuity": "两个链长对每个合格指数都有非空候选集。独立枚举小实例可复核端点、步数和方向，覆盖范围仍由全称量词给定。",
+      "quantifiers": "一个外层全称量词涵盖所有 n≥1。两个长度各自对相应目标值的所有合法链求最小，允许选不同的见证链。",
+      "scope_and_credit": "现代式可定位到 Brauer 式（3）及 Tall 猜想 5。Brauer 式（6）的星形链界与 Tall 定理 13–15 的受限结果有各自的覆盖范围，登记类型为开放猜想。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc7c92aef9dda1575f3eabb90b0917455d87dc8176cf73f49e1b6cbcb0e88af1",
+  "repository": "lean4human/L4H-20261214-085854-2F6F-ScholzBrauerConjecture",
+  "reviewer_operation": "site-review-5anpWjgwpEUoTU8N9PqEkiP_j77-0vlDwv1LwnnZe2g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐页核对 Scholz 第 41–42 页、Brauer 第 736–739 页及 arXiv:2210.13812v1。清单与固定上游声明的对象是现代全称不等式。Tall 第 1 页定义 1–2 加第 2 页猜想 5 给出从 1 起、递增、前两项相加、按步数取最小和对全体正指数的上界，覆盖当前双语题面与 Lean 的全部数学条件。Scholz 印本在 m>2 的语境中写 ℓ(2^(m+1)−1)≤m+ℓ(m)。Brauer 第 736 页式（3）写 m+ℓ(m+1)，并在第 738 页式（6）另证星形链上界。Brauer 第 738–739 页也处理早期印本的一般界和归一化渐近问题。Tall 第 4–5 页定理 13–15 给出特定整数族及其倍数的结果，其末段另提出研究满足 ℓ(mn)≤ℓ(m) 的乘积。固定上游的全称 Lean 声明使用 sorry，占位符和论文部分结果均不给出全称解答。 https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN37721857X_0047:00000310/full/1050,/0/default.jpg https://doi.org/10.1090/S0002-9904-1939-07068-7 https://arxiv.org/pdf/2210.13812v1#page=2 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/ScholzConjecture.lean#L44-L46",
+  "source_digest": "603d6e1dafcbdcc2f42af93ebe414cc73d79cf6036381e5b18a02358ba45ec0d",
+  "target_id": "proposition"
+}
