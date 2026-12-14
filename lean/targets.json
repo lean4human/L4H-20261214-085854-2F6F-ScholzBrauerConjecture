@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "e3fd9cee05c4b01b11ffb3fb670dc64419226a20e02a5fa0e5f8a152926271b7",
       "source": {
-        "revision": "cff3079c40865a3488899b98ee3345d1e41237d5",
+        "revision": "605705e76c33eebb41faa89e28c221cae6d3a642",
         "path": "README.md",
-        "sha256": "92d88cf7eb5e05d57207db005a193e99c9f02d8a10805d66b309865f017bd641",
+        "sha256": "603d6e1dafcbdcc2f42af93ebe414cc73d79cf6036381e5b18a02358ba45ec0d",
         "authors": [
           "Arnold Scholz"
         ],
